@@ -24,7 +24,7 @@ const MiniBodegas = ({ open, onOpenChange }: MiniBodegasProps) => {
 
         <p className="text-muted-foreground text-center">
           Convenio con una de las más grandes empresas de Mini-bodegas, contando con{' '}
-          <span className="text-foreground font-semibold">24 Sucursales en la Región Metropolitana</span> y{' '}
+          <span className="text-foreground font-semibold">25 Sucursales en la Región Metropolitana</span> y{' '}
           <span className="text-foreground font-semibold">1 en Viña del Mar</span>.
         </p>
 
