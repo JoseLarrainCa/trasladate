@@ -60,6 +60,10 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground mb-6 leading-tight"
           >
+            {/* El H1 dice el servicio y la ciudad (SEO); la frase grande se ve igual que antes. */}
+            <span className="block mb-3 font-body text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-primary-foreground/80">
+              Mudanzas en Santiago y todo Chile
+            </span>
             Transportamos tus{' '}
             <span className="text-primary">sueños</span>{' '}
             a un nuevo hogar

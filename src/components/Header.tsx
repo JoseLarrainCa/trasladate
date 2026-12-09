@@ -146,7 +146,7 @@ const Header = () => {
             >
               <img src={logoTrasladarte} alt="Trasladarte" className="h-12 w-auto object-contain" />
               <div>
-                <h1 className="font-heading font-bold text-xl text-foreground">Trasladarte</h1>
+                <p className="font-heading font-bold text-xl text-foreground">Trasladarte</p>
                 <p className="text-xs text-muted-foreground">La Gran Aventura de Mudarte</p>
               </div>
             </motion.a>
