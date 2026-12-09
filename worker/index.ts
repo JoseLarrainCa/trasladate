@@ -278,6 +278,16 @@ export async function conRango(peticion: Request, respuesta: Response): Promise<
 app.get("/blog/*", async (c) => {
   const url = new URL(c.req.url);
   if (url.pathname === "/blog/") return c.redirect(`/blog${url.search}`, 301);
+  // El blog no se pagina (una sola lista): `/blog/pagina/1` es `/blog`, y cualquier otra página no existe.
+  const pag = /^\/blog\/pagina\/([^/]*)\/?$/.exec(url.pathname);
+  if (pag && pag[1] === "1") return c.redirect(`/blog${url.search}`, 301);
+  if (pag) {
+    const portada = await c.env.ASSETS.fetch(new Request(`${url.origin}/`, c.req.raw));
+    return new Response(portada.body, {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" },
+    });
+  }
   const m = /^\/blog\/([^/]+?)\/?$/.exec(url.pathname);
   if (!m || m[1].includes(".")) return c.env.ASSETS.fetch(c.req.raw);
   const lista = await c.env.ASSETS.fetch(new Request(`${url.origin}/blog/slugs.json`));
